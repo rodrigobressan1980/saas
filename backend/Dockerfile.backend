@@ -1,0 +1,21 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copiar package.json e pnpm-lock.yaml
+COPY package.json pnpm-lock.yaml ./
+
+# Instalar dependencias
+RUN npm install -g pnpm && pnpm install --frozen-lockfile
+
+# Copiar codigo
+COPY . .
+
+# Build
+RUN pnpm build
+
+# Expor porta
+EXPOSE 3000
+
+# Iniciar aplicacao
+CMD ["pnpm", "start"]
